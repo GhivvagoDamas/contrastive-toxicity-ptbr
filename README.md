@@ -1,1 +1,1 @@
-# Soft-Contrastive Learning and Probabilistic Supervision for Tabular Transformer-Based Toxicity Detection
+# Contrastive Embeddings and Tabular Transformers for Toxicity Detection in Brazilian Portuguese
