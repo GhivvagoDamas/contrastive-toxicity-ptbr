@@ -27,7 +27,7 @@
 ## Abstract
 
 <p align="justify">
-Toxicity detection in Brazilian Portuguese requires text representations that separate hostile content from informal language that shares its vocabulary. Supervised contrastive learning can adapt pretrained encoders to this task, but its effect across encoders and the cost of replacing full fine-tuning with low-rank adapters have received little controlled evaluation in this language. Extending a conference study that used fixed embeddings, we present SC-FTT, a pipeline that adapts the encoder contrastively, derives soft targets from distances to class centroids, and classifies the embedding and text metadata with a Feature Tokenizer Transformer. Six encoders and four strategies (full fine-tuning, LoRA, DoRA, and rsLoRA) were compared on ToLD-Br, with one adaptation run per scenario. Relative to the pretrained encoders, full fine-tuning raised mean average precision in class-level retrieval for all six by 0.152 on average; we did not compare it with cross-entropy fine-tuning. Adapters trained 99.7% fewer parameters in 23% to 32% of the time, but lost on average 0.044 (LoRA, DoRA) and 0.030 (rsLoRA) in macro-F1. The loss was concentrated in the two encoders with 384-dimensional embeddings. For the other four, macro-F1 differences were not significant after correction, which does not establish equivalence, and Brier scores were worse with every adapter. Centroid-derived soft targets did not improve on hard or label-smoothed targets; they are a function of the classifier's own input. The selected model reached a macro-F1 of 0.774 and relied almost entirely on words: although profanity can express emphasis or praise, it classified 76.9% of non-toxic comments with profanity as toxic.
+Toxicity detection in Brazilian Portuguese requires text representations that separate hostile content from informal language that shares its vocabulary. Supervised contrastive learning can adapt pretrained encoders to this task, but its effect across encoders and the cost of replacing full fine-tuning with low-rank adapters have received little controlled evaluation in this language. Extending a conference study that used fixed embeddings, we present SC-FTT, a pipeline that adapts the encoder contrastively, derives soft targets from distances to class centroids, and classifies the embedding and text metadata with a Feature Tokenizer Transformer. Six encoders and four strategies (full fine-tuning, LoRA, DoRA, and rsLoRA) were compared on ToLD-Br. Relative to the pretrained encoders, full fine-tuning raised mean average precision (MAP) in class-level retrieval for all six, by 0.152 on average. In supplementary runs with three adaptation seeds, it also raised macro-F1 by 0.040, but cross-entropy fine-tuning gave an equivalent macro-F1 on average, with lower MAP. Adapters trained 99.7% fewer parameters, but lost on average 0.044 (LoRA, DoRA) and 0.030 (rsLoRA) in macro-F1. The loss was largest in the two encoders with 384-dimensional embeddings. For the other four, it was small and not significant after correction, although most supplementary intervals favored full fine-tuning, and Brier scores were worse with every adapter. Centroid-derived soft targets did not improve on hard or label-smoothed targets. The selected model reached a macro-F1 of 0.774 and relied almost entirely on words: it classified 76.9% of non-toxic comments with profanity as toxic.
 </p>
 
 **Keywords:** Toxicity detection · Supervised contrastive learning · Parameter-efficient fine-tuning · Soft labels · Tabular transformers · Brazilian Portuguese
@@ -103,7 +103,7 @@ Two curators reviewed the rewrites and approved 108 **hard positives** (toxic co
 | Stages 3 to 5 (targets, classifiers, analysis) | 15,907 | 1,971 | 1,973 |
 
 > [!NOTE]
-> Stages 3 to 5 exclude 1,080 original comments whose text was changed by the encoding repair. The exclusion is identical in all 24 scenarios, and classification is evaluated only on original comments.
+> Stages 3 to 5 exclude 1,080 original comments whose text was changed by the encoding repair. The exclusion is identical in all 24 scenarios, and classification is evaluated only on original comments. The supplementary experiments described in the article repeat Stages 3 and 4 on the complete partitions (16,647 training, 2,081 validation, and 2,081 test comments).
 
 ---
 
@@ -154,11 +154,12 @@ In notebook 02, choose one strategy at a time (`full`, `lora`, `dora`, `rslora`)
 <details>
 <summary><b>What is not in this repository</b></summary>
 
-Large files that the notebooks regenerate were left out:
+The following were left out. The notebooks regenerate all of them except the supplementary experiments:
 
 - the 24 adapted encoders and their checkpoints;
 - the embedding arrays, FT-Transformer weights, and per-run predictions;
 - the per-comment soft-target files (about 770 MB);
+- the code and outputs of the supplementary experiments, available from the corresponding author on request;
 - the training curves and embedding projections of each run (those of the rsLoRA runs can be seen in the saved outputs of notebook 02).
 
 </details>
@@ -224,6 +225,8 @@ Mixed target, 1,973 original test comments, mean of three seeds. The highest val
 | DoRA | −99.7% | 0.32× | −0.044 |
 | rsLoRA | −99.7% | 0.24× | −0.030 |
 
+Training time includes writing checkpoints to disk, which is slower for full fine-tuning. In the supplementary runs, which saved only the best weights, the ratios were 0.49× (LoRA), 0.67× (DoRA), and 0.48× (rsLoRA).
+
 ### Selected model
 
 The configuration with the highest **validation** macro-F1 (0.785) was BERTimbau large with full fine-tuning and the soft target. On the test set:
@@ -234,19 +237,45 @@ The configuration with the highest **validation** macro-F1 (0.785) was BERTimbau
 
 All results by scenario are in the [master table](outputs/consolidado/tabela_mestra.md).
 
+### Supplementary experiments
+
+These experiments use the complete partitions and three adaptation seeds (42, 43, and 44). Values are means over the six encoders. Brackets are 95% bootstrap intervals, not adjusted for multiple comparisons.
+
+**Training objective** (full fine-tuning, FT-Transformer with the hard target)
+
+| Encoder state | MAP | Macro-F1 |
+| :--- | :---: | :---: |
+| Pretrained | 0.525 | 0.721 |
+| Cross-entropy fine-tuning | 0.627 | 0.762 |
+| Supervised contrastive fine-tuning | 0.676 | 0.761 |
+
+The macro-F1 difference between the contrastive and cross-entropy objectives was −0.001 [−0.005, +0.003], within the ±0.01 margin.
+
+**Adaptation strategy** (mixed target)
+
+| Strategy | Macro-F1 | Difference from Full |
+| :--- | :---: | :---: |
+| Full | 0.762 | |
+| LoRA | 0.723 | −0.039 [−0.048, −0.030] |
+| DoRA | 0.722 | −0.039 [−0.048, −0.031] |
+| rsLoRA | 0.735 | −0.027 [−0.033, −0.020] |
+
+The code and outputs of these experiments are not in this repository. They are available from the corresponding author on request.
+
 ---
 
 ## Conclusion Key Points
 
 - **Contrastive adaptation changes the space.** Full fine-tuning raised MAP for all six encoders, by 0.152 on average.
-- **Adapters are cheap, and they cost quality.** The average macro-F1 loss was 0.030 to 0.044, concentrated in the two 384-dimensional encoders. Brier scores were worse with every adapter.
+- **The classification gain comes from adapting the encoder.** Cross-entropy fine-tuning gave an equivalent macro-F1 on average. The contrastive loss gave a higher MAP in all six encoders, by 0.048 on average.
+- **Adapters are cheap, and they cost quality.** The average macro-F1 loss was 0.030 to 0.044, largest in the two 384-dimensional encoders. Brier scores were worse with every adapter.
 - **Geometric soft targets brought no gain** over hard or label-smoothed targets.
 - **Profanity drives the errors.** The selected model classified 76.9% of non-toxic comments with profanity as toxic, against 8.7% of those without it.
 
 ### Limitations
 
-- Each encoder was adapted once per strategy (seed 42); only the classifiers used three seeds.
-- There is no comparison with cross-entropy fine-tuning or with classifiers trained on the pretrained embeddings.
+- In the main experiments, each encoder was adapted once per strategy (seed 42) and only the classifiers used three seeds. The supplementary experiments add two adaptation seeds, which gives only a rough estimate of the variation.
+- Cross-entropy was compared only with contrastive full fine-tuning, and the learning rate was not tuned for either objective.
 - Learning rate, rank, and number of epochs were not tuned per encoder.
 - The effect of the curated rewrites was not measured.
 - The model is a research artifact. Its errors on profanity make it unsuitable for moderation without human review.
@@ -255,7 +284,7 @@ All results by scenario are in the [master table](outputs/consolidado/tabela_mes
 
 ## Relation to the BRACIS 2024 paper
 
-This work extends [*A Transformer-Based Tabular Approach to Detect Toxic Comments*](https://doi.org/10.1007/978-3-031-79038-6_2) (BRACIS 2024), which classified fixed embeddings with an FT-Transformer. Its code is in [Tabular-Transformer-Toxic2024](https://github.com/GhivvagoDamas/Tabular-Transformer-Toxic2024). The extension adds contrastive adaptation of the encoders, the comparison of full fine-tuning with adapters, soft targets, text metadata, calibration metrics, and SHAP explanations.
+This work extends [*A Transformer-Based Tabular Approach to Detect Toxic Comments*](https://doi.org/10.1007/978-3-031-79038-6_2) (BRACIS 2024), which classified fixed embeddings with an FT-Transformer. Its code is in [Tabular-Transformer-Toxic2024](https://github.com/GhivvagoDamas/Tabular-Transformer-Toxic2024). The extension adds contrastive adaptation of the encoders, the comparison of full fine-tuning with adapters, soft targets, text metadata, calibration metrics, and SHAP explanations. Supplementary experiments compare the contrastive objective with cross-entropy and repeat the adaptation with three seeds.
 
 ## Authors
 
