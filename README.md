@@ -62,7 +62,7 @@ flowchart LR
 
 ```text
 contrastive-toxicity-ptbr/
-├── SCRIPTS/                      # notebooks 01 to 06, with their saved outputs
+├── SCRIPTS/                      # notebooks 01 to 06 (01 without saved outputs)
 │   ├── soft_labels_core.py       # soft-label functions
 │   ├── test_soft_labels_core.py  # tests of the soft-label functions
 │   ├── test_peft_quick.py        # quick integration test of the adapters
