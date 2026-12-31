@@ -1,0 +1,23 @@
+{
+  "cenario": "bertlargept_full",
+  "modelo": "BERTimbau large",
+  "tecnica": "full",
+  "alvo": "soft",
+  "T": 0.05,
+  "semente": 42,
+  "checkpoint": "outputs/ft_transformer/models/bertlargept_full__soft_T0.05.pt",
+  "embedder": "models/bert-large-portuguese-cased-toxic-ptbr-supcon",
+  "soft_labels_csv": "stage3_soft_labels/outputs/told_br_soft_labels_bertlargept_supcon_intent_os3_curTrue_full_T1.0.csv",
+  "validacao": {
+    "macro_f1": 0.7846865307185293,
+    "brier": 0.15190070584617496
+  },
+  "teste_clean": {
+    "macro_f1": 0.7743638589518413,
+    "auc": 0.8692965015761492,
+    "brier": 0.15276030124977893,
+    "ece": 0.07003742238815536,
+    "ece_ts": 0.04718768340706442
+  },
+  "criado": "2026-12-28T01:04:27"
+}

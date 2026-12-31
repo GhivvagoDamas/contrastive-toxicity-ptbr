@@ -1,0 +1,112 @@
+{
+  "melhor_modelo": {
+    "cenario": "bertlargept_full",
+    "modelo": "BERTimbau large",
+    "tecnica": "full",
+    "alvo": "soft",
+    "T": 0.05,
+    "semente": 42,
+    "checkpoint": "outputs/ft_transformer/models/bertlargept_full__soft_T0.05.pt",
+    "embedder": "models/bert-large-portuguese-cased-toxic-ptbr-supcon",
+    "soft_labels_csv": "stage3_soft_labels/outputs/told_br_soft_labels_bertlargept_supcon_intent_os3_curTrue_full_T1.0.csv",
+    "validacao": {
+      "macro_f1": 0.7846865307185293,
+      "brier": 0.15190070584617496
+    },
+    "teste_clean": {
+      "macro_f1": 0.7743638589518413,
+      "auc": 0.8692965015761492,
+      "brier": 0.15276030124977893,
+      "ece": 0.07003742238815536,
+      "ece_ts": 0.04718768340706442
+    },
+    "criado": "2026-12-28T01:04:27"
+  },
+  "n_exemplos": 200,
+  "n_explicados": 200,
+  "selecao": "aleatoria",
+  "casos": [
+    {
+      "caso": "amostra_aleatoria",
+      "n": 200,
+      "descricao": "simple random sample of the clean test set"
+    },
+    {
+      "caso": "verdadeiro_positivo",
+      "n": 82,
+      "descricao": "toxic, predicted toxic"
+    },
+    {
+      "caso": "verdadeiro_negativo",
+      "n": 77,
+      "descricao": "non-toxic, predicted non-toxic"
+    },
+    {
+      "caso": "falso_positivo",
+      "n": 22,
+      "descricao": "non-toxic, predicted toxic"
+    },
+    {
+      "caso": "falso_negativo",
+      "n": 19,
+      "descricao": "toxic, predicted non-toxic"
+    },
+    {
+      "caso": "alta_entropia",
+      "n": 20,
+      "descricao": "top 10% soft-label entropy in the sample"
+    }
+  ],
+  "metodo": {
+    "permutacoes": 10,
+    "palavra_ausente": "sorteio",
+    "base_media": 0.4798,
+    "previsao_media_validacao": 0.4874
+  },
+  "fidelidade": [
+    {
+      "k": 1,
+      "n": 177,
+      "queda_shap": 0.1803206818129975,
+      "queda_acaso": 0.01830984914364512,
+      "diferenca": 0.16201083266935237,
+      "ic95_inf": 0.13355846115249959,
+      "ic95_sup": 0.19226397993277827
+    },
+    {
+      "k": 2,
+      "n": 177,
+      "queda_shap": 0.24605338823349096,
+      "queda_acaso": 0.03745485416485177,
+      "diferenca": 0.20859853406863918,
+      "ic95_inf": 0.1786219077483486,
+      "ic95_sup": 0.23939154214054226
+    },
+    {
+      "k": 3,
+      "n": 177,
+      "queda_shap": 0.26553532787791057,
+      "queda_acaso": 0.06152157669041912,
+      "diferenca": 0.20401375118749146,
+      "ic95_inf": 0.17404627047589055,
+      "ic95_sup": 0.23550964400264687
+    }
+  ],
+  "estabilidade": [
+    {
+      "comparison": "another seed",
+      "n": 30,
+      "spearman_median": 0.9622067448680351,
+      "spearman_q1": 0.936742979242979,
+      "spearman_q3": 0.9730035789019167
+    },
+    {
+      "comparison": "another masking",
+      "n": 30,
+      "spearman_median": 0.4940668202764978,
+      "spearman_q1": 0.376948051948052,
+      "spearman_q3": 0.6727583527583528
+    }
+  ],
+  "criado": "2026-12-28T15:35:47"
+}

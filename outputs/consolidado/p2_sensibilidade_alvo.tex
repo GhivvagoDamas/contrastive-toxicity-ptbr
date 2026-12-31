@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\caption{PEFT versus full, averaged over models, by training target (Holm applied within each target).}
+\label{tab:p2-sensibilidade-alvo}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrr}
+\toprule
+Comparison (A $-$ B) & Target & Same direction & $\Delta$Macro-F1 & $\Delta$Brier & $\Delta$ECE\_ts & Verdict (F1) \\
+\midrule
+LoRA $-$ Full & FT $\cdot$ hard & 6/6 & $-$0.037 [$-$0.046; $-$0.029]* & +0.022 [+0.018; +0.027]* & $-$0.000 [$-$0.005; +0.007] & inferior \\
+DoRA $-$ Full & FT $\cdot$ hard & 6/6 & $-$0.039 [$-$0.048; $-$0.031]* & +0.021 [+0.016; +0.026]* & $-$0.007 [$-$0.011; +0.001] & inferior \\
+rsLoRA $-$ Full & FT $\cdot$ hard & 6/6 & $-$0.030 [$-$0.037; $-$0.024]* & +0.014 [+0.010; +0.017]* & $-$0.006 [$-$0.011; +0.002] & inferior \\
+LoRA $-$ Full & FT $\cdot$ label smoothing & 5/6 & $-$0.036 [$-$0.045; $-$0.028]* & +0.022 [+0.017; +0.026]* & $-$0.010 [$-$0.014; $-$0.003]* & inferior \\
+DoRA $-$ Full & FT $\cdot$ label smoothing & 6/6 & $-$0.041 [$-$0.050; $-$0.032]* & +0.022 [+0.018; +0.026]* & $-$0.011 [$-$0.016; $-$0.002]* & inferior \\
+rsLoRA $-$ Full & FT $\cdot$ label smoothing & 6/6 & $-$0.029 [$-$0.035; $-$0.023]* & +0.014 [+0.010; +0.017]* & $-$0.015 [$-$0.019; $-$0.008]* & inferior \\
+LoRA $-$ Full & FT $\cdot$ soft & 6/6 & $-$0.053 [$-$0.063; $-$0.043]* & +0.025 [+0.022; +0.029]* & +0.000 [$-$0.008; +0.008] & inferior \\
+DoRA $-$ Full & FT $\cdot$ soft & 6/6 & $-$0.056 [$-$0.065; $-$0.046]* & +0.027 [+0.023; +0.030]* & +0.002 [$-$0.007; +0.009] & inferior \\
+rsLoRA $-$ Full & FT $\cdot$ soft & 6/6 & $-$0.036 [$-$0.043; $-$0.029]* & +0.017 [+0.014; +0.019]* & $-$0.002 [$-$0.009; +0.004] & inferior \\
+LoRA $-$ Full & FT $\cdot$ mixed & 6/6 & $-$0.044 [$-$0.053; $-$0.035]* & +0.025 [+0.021; +0.029]* & +0.002 [$-$0.005; +0.008] & inferior \\
+DoRA $-$ Full & FT $\cdot$ mixed & 6/6 & $-$0.044 [$-$0.053; $-$0.035]* & +0.025 [+0.021; +0.029]* & $-$0.003 [$-$0.009; +0.004] & inferior \\
+rsLoRA $-$ Full & FT $\cdot$ mixed & 6/6 & $-$0.030 [$-$0.037; $-$0.023]* & +0.017 [+0.015; +0.020]* & $-$0.000 [$-$0.006; +0.006] & inferior \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,36 @@
+\begin{table}[t]
+\centering
+\caption{Class retrieval before and after contrastive tuning (stage-2 test split, one seed).}
+\label{tab:p1-ganho-contrastivo}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+Model & Technique & MAP base & MAP tuned & $\Delta$MAP & Acc@1 base & Acc@1 tuned & $\Delta$Acc@1 \\
+\midrule
+BGE-M3 & Full & 0.523 & 0.695 & +0.172 & 0.602 & 0.712 & +0.110 \\
+BERTimbau large & Full & 0.534 & 0.691 & +0.157 & 0.621 & 0.710 & +0.089 \\
+BERTimbau base & Full & 0.530 & 0.679 & +0.149 & 0.625 & 0.690 & +0.065 \\
+E5-base & Full & 0.527 & 0.694 & +0.167 & 0.601 & 0.718 & +0.117 \\
+bekko & Full & 0.519 & 0.643 & +0.124 & 0.564 & 0.677 & +0.113 \\
+MiniLM-L12 & Full & 0.515 & 0.658 & +0.142 & 0.541 & 0.688 & +0.147 \\
+BERTimbau large & LoRA & 0.534 & 0.655 & +0.121 & 0.621 & 0.684 & +0.063 \\
+BGE-M3 & LoRA & 0.523 & 0.649 & +0.126 & 0.602 & 0.659 & +0.057 \\
+E5-base & LoRA & 0.527 & 0.650 & +0.123 & 0.601 & 0.697 & +0.096 \\
+BERTimbau base & LoRA & 0.530 & 0.630 & +0.099 & 0.625 & 0.666 & +0.041 \\
+bekko & LoRA & 0.519 & 0.525 & +0.005 & 0.564 & 0.579 & +0.016 \\
+MiniLM-L12 & LoRA & 0.515 & 0.515 & $-$0.001 & 0.541 & 0.552 & +0.011 \\
+BGE-M3 & DoRA & 0.523 & 0.650 & +0.127 & 0.602 & 0.665 & +0.063 \\
+BERTimbau large & DoRA & 0.534 & 0.645 & +0.111 & 0.621 & 0.669 & +0.048 \\
+E5-base & DoRA & 0.527 & 0.650 & +0.123 & 0.601 & 0.696 & +0.095 \\
+BERTimbau base & DoRA & 0.530 & 0.630 & +0.100 & 0.625 & 0.677 & +0.052 \\
+bekko & DoRA & 0.519 & 0.525 & +0.006 & 0.564 & 0.577 & +0.013 \\
+MiniLM-L12 & DoRA & 0.515 & 0.515 & $-$0.001 & 0.541 & 0.553 & +0.011 \\
+BGE-M3 & rsLoRA & 0.523 & 0.666 & +0.142 & 0.602 & 0.672 & +0.070 \\
+BERTimbau large & rsLoRA & 0.534 & 0.665 & +0.131 & 0.621 & 0.684 & +0.063 \\
+BERTimbau base & rsLoRA & 0.530 & 0.659 & +0.129 & 0.625 & 0.682 & +0.057 \\
+E5-base & rsLoRA & 0.527 & 0.666 & +0.139 & 0.601 & 0.712 & +0.110 \\
+bekko & rsLoRA & 0.519 & 0.615 & +0.096 & 0.564 & 0.647 & +0.084 \\
+MiniLM-L12 & rsLoRA & 0.515 & 0.516 & +0.000 & 0.541 & 0.549 & +0.008 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,48 @@
+\begin{table}[t]
+\centering
+\caption{FT-Transformer sobre embedders DoRA: teste clean, média $\pm$ desvio-padrão entre sementes.}
+\label{tab:comparativo-ft-dora}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrr}
+\toprule
+Modelo & Alvo & T & Macro-F1 & AUC & Brier & ECE & ECE\_ts & Macro-F1 (teste completo) \\
+\midrule
+MiniLM-L12 & Centroide (ref.) & 0.0003125 & 0.630 & 0.689 & 0.226 & 0.063 & 0.040 & 0.625 \\
+MiniLM-L12 & Regressão logística (ref.) & -- & 0.644 & 0.721 & 0.217 & 0.071 & 0.048 & 0.640 \\
+MiniLM-L12 & FT $\cdot$ rígido & -- & 0.656 $\pm$ 0.004 & 0.715 $\pm$ 0.004 & 0.213 $\pm$ 0.002 & \textbf{0.024 $\pm$ 0.011} & \textbf{0.021 $\pm$ 0.009} & 0.651 $\pm$ 0.004 \\
+MiniLM-L12 & FT $\cdot$ label smoothing & -- & 0.657 $\pm$ 0.005 & 0.721 $\pm$ 0.004 & 0.211 $\pm$ 0.001 & 0.026 $\pm$ 0.008 & 0.025 $\pm$ 0.007 & 0.652 $\pm$ 0.005 \\
+MiniLM-L12 & FT $\cdot$ soft & 0.0003125 & 0.623 $\pm$ 0.003 & 0.681 $\pm$ 0.008 & 0.227 $\pm$ 0.002 & 0.048 $\pm$ 0.002 & 0.049 $\pm$ 0.004 & 0.619 $\pm$ 0.003 \\
+MiniLM-L12 & FT $\cdot$ misto & 0.0003125 & 0.647 $\pm$ 0.011 & 0.709 $\pm$ 0.016 & 0.217 $\pm$ 0.004 & 0.048 $\pm$ 0.010 & 0.041 $\pm$ 0.004 & 0.642 $\pm$ 0.011 \\
+bekko & Centroide (ref.) & 0.00125 & 0.669 & 0.726 & 0.212 & 0.039 & 0.038 & 0.666 \\
+bekko & Regressão logística (ref.) & -- & 0.682 & 0.760 & 0.200 & 0.046 & 0.033 & 0.678 \\
+bekko & FT $\cdot$ rígido & -- & 0.690 $\pm$ 0.001 & 0.756 $\pm$ 0.001 & 0.201 $\pm$ 0.001 & 0.030 $\pm$ 0.011 & 0.029 $\pm$ 0.004 & 0.686 $\pm$ 0.001 \\
+bekko & FT $\cdot$ label smoothing & -- & 0.675 $\pm$ 0.014 & 0.751 $\pm$ 0.006 & 0.206 $\pm$ 0.006 & 0.052 $\pm$ 0.034 & 0.047 $\pm$ 0.035 & 0.672 $\pm$ 0.013 \\
+bekko & FT $\cdot$ soft & 0.00125 & 0.658 $\pm$ 0.003 & 0.723 $\pm$ 0.002 & 0.214 $\pm$ 0.001 & 0.052 $\pm$ 0.007 & 0.050 $\pm$ 0.007 & 0.655 $\pm$ 0.003 \\
+bekko & FT $\cdot$ misto & 0.00125 & 0.677 $\pm$ 0.004 & 0.745 $\pm$ 0.006 & 0.205 $\pm$ 0.001 & 0.032 $\pm$ 0.010 & 0.028 $\pm$ 0.008 & 0.673 $\pm$ 0.004 \\
+BERTimbau base & Centroide (ref.) & 0.02 & 0.742 & 0.821 & 0.175 & 0.034 & 0.037 & 0.737 \\
+BERTimbau base & Regressão logística (ref.) & -- & 0.747 & 0.840 & 0.163 & 0.032 & 0.031 & 0.743 \\
+BERTimbau base & FT $\cdot$ rígido & -- & 0.746 $\pm$ 0.000 & 0.827 $\pm$ 0.006 & 0.174 $\pm$ 0.003 & 0.053 $\pm$ 0.018 & 0.049 $\pm$ 0.016 & 0.741 $\pm$ 0.000 \\
+BERTimbau base & FT $\cdot$ label smoothing & -- & 0.751 $\pm$ 0.003 & 0.832 $\pm$ 0.008 & 0.171 $\pm$ 0.002 & 0.059 $\pm$ 0.016 & 0.059 $\pm$ 0.016 & 0.747 $\pm$ 0.003 \\
+BERTimbau base & FT $\cdot$ soft & 0.02 & 0.747 $\pm$ 0.002 & 0.821 $\pm$ 0.001 & 0.174 $\pm$ 0.000 & 0.038 $\pm$ 0.003 & 0.039 $\pm$ 0.003 & 0.742 $\pm$ 0.002 \\
+BERTimbau base & FT $\cdot$ misto & 0.02 & 0.750 $\pm$ 0.005 & 0.826 $\pm$ 0.005 & 0.173 $\pm$ 0.003 & 0.054 $\pm$ 0.015 & 0.051 $\pm$ 0.018 & 0.745 $\pm$ 0.005 \\
+E5-base & Centroide (ref.) & 0.02 & 0.751 & 0.828 & 0.170 & 0.035 & 0.037 & 0.746 \\
+E5-base & Regressão logística (ref.) & -- & 0.750 & 0.842 & 0.162 & 0.039 & 0.038 & 0.746 \\
+E5-base & FT $\cdot$ rígido & -- & 0.748 $\pm$ 0.003 & 0.839 $\pm$ 0.001 & 0.166 $\pm$ 0.002 & 0.044 $\pm$ 0.012 & 0.040 $\pm$ 0.014 & 0.744 $\pm$ 0.003 \\
+E5-base & FT $\cdot$ label smoothing & -- & 0.749 $\pm$ 0.001 & 0.838 $\pm$ 0.002 & 0.167 $\pm$ 0.006 & 0.053 $\pm$ 0.028 & 0.036 $\pm$ 0.016 & 0.745 $\pm$ 0.002 \\
+E5-base & FT $\cdot$ soft & 0.02 & 0.750 $\pm$ 0.001 & 0.828 $\pm$ 0.000 & 0.169 $\pm$ 0.000 & 0.037 $\pm$ 0.003 & 0.036 $\pm$ 0.004 & 0.746 $\pm$ 0.001 \\
+E5-base & FT $\cdot$ misto & 0.02 & 0.750 $\pm$ 0.003 & 0.836 $\pm$ 0.001 & 0.166 $\pm$ 0.002 & 0.041 $\pm$ 0.008 & 0.038 $\pm$ 0.005 & 0.745 $\pm$ 0.003 \\
+BERTimbau large & Centroide (ref.) & 0.02 & 0.754 & 0.840 & 0.164 & 0.045 & 0.044 & 0.750 \\
+BERTimbau large & Regressão logística (ref.) & -- & 0.755 & \textbf{0.851} & \textbf{0.158} & 0.036 & 0.039 & 0.751 \\
+BERTimbau large & FT $\cdot$ rígido & -- & \textbf{0.759 $\pm$ 0.006} & 0.849 $\pm$ 0.002 & 0.159 $\pm$ 0.002 & 0.039 $\pm$ 0.005 & 0.035 $\pm$ 0.006 & \textbf{0.755 $\pm$ 0.006} \\
+BERTimbau large & FT $\cdot$ label smoothing & -- & 0.756 $\pm$ 0.005 & 0.850 $\pm$ 0.001 & \textbf{0.158 $\pm$ 0.001} & 0.033 $\pm$ 0.004 & 0.029 $\pm$ 0.003 & 0.752 $\pm$ 0.005 \\
+BERTimbau large & FT $\cdot$ soft & 0.02 & 0.755 $\pm$ 0.002 & 0.840 $\pm$ 0.000 & 0.165 $\pm$ 0.001 & 0.049 $\pm$ 0.001 & 0.043 $\pm$ 0.003 & 0.751 $\pm$ 0.002 \\
+BERTimbau large & FT $\cdot$ misto & 0.02 & 0.756 $\pm$ 0.002 & 0.849 $\pm$ 0.001 & 0.159 $\pm$ 0.000 & 0.033 $\pm$ 0.005 & 0.032 $\pm$ 0.005 & 0.752 $\pm$ 0.002 \\
+BGE-M3 & Centroide (ref.) & 0.02 & 0.747 & 0.837 & 0.165 & 0.051 & 0.052 & 0.743 \\
+BGE-M3 & Regressão logística (ref.) & -- & 0.748 & 0.848 & 0.159 & 0.040 & 0.043 & 0.743 \\
+BGE-M3 & FT $\cdot$ rígido & -- & 0.751 $\pm$ 0.002 & 0.842 $\pm$ 0.002 & 0.163 $\pm$ 0.002 & 0.045 $\pm$ 0.009 & 0.044 $\pm$ 0.003 & 0.747 $\pm$ 0.002 \\
+BGE-M3 & FT $\cdot$ label smoothing & -- & 0.750 $\pm$ 0.003 & 0.845 $\pm$ 0.002 & 0.160 $\pm$ 0.002 & 0.036 $\pm$ 0.007 & 0.033 $\pm$ 0.006 & 0.745 $\pm$ 0.003 \\
+BGE-M3 & FT $\cdot$ soft & 0.02 & 0.748 $\pm$ 0.000 & 0.837 $\pm$ 0.000 & 0.166 $\pm$ 0.001 & 0.054 $\pm$ 0.005 & 0.048 $\pm$ 0.004 & 0.744 $\pm$ 0.000 \\
+BGE-M3 & FT $\cdot$ misto & 0.02 & 0.752 $\pm$ 0.001 & 0.843 $\pm$ 0.002 & 0.162 $\pm$ 0.001 & 0.040 $\pm$ 0.009 & 0.038 $\pm$ 0.006 & 0.747 $\pm$ 0.001 \\
+\bottomrule
+\end{tabular}}
+\end{table}

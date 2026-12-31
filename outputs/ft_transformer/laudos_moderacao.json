@@ -1,0 +1,1788 @@
+{
+  "modelo": {
+    "cenario": "bertlargept_full",
+    "modelo": "BERTimbau large",
+    "tecnica": "full",
+    "alvo": "soft",
+    "T": 0.05,
+    "semente": 42,
+    "checkpoint": "outputs/ft_transformer/models/bertlargept_full__soft_T0.05.pt",
+    "embedder": "models/bert-large-portuguese-cased-toxic-ptbr-supcon",
+    "soft_labels_csv": "stage3_soft_labels/outputs/told_br_soft_labels_bertlargept_supcon_intent_os3_curTrue_full_T1.0.csv",
+    "validacao": {
+      "macro_f1": 0.7846865307185293,
+      "brier": 0.15190070584617496
+    },
+    "teste_clean": {
+      "macro_f1": 0.7743638589518413,
+      "auc": 0.8692965015761492,
+      "brier": 0.15276030124977893,
+      "ece": 0.07003742238815536,
+      "ece_ts": 0.04718768340706442
+    },
+    "criado": "2026-12-28T01:04:27"
+  },
+  "observacao": "Prévia: o SHAP trata o embedding do texto como uma única feature. A amostra privilegia erros e casos incertos e não representa a taxa de acerto. O laudo apoia a revisão humana e não a substitui.",
+  "laudos": [
+    {
+      "sample_id": "g21f43c37b2",
+      "texto": "Parece que a conhecida confeiteira que costuma seguir o passo dos outros agora está com medo de lançar o quinto álbum. Que drama inesperado! 😏",
+      "caso": "falso_negativo",
+      "rotulo_original": 1,
+      "previsao": "não tóxico",
+      "p_toxico": 0.3528,
+      "soft_label": {
+        "nao_toxico": 0.6502,
+        "toxico": 0.3498,
+        "T": 0.05,
+        "entropia_normalizada": 0.9339
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.1771,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": -0.0008,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "número de palavras",
+            "contribuicao": -0.0006,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": -0.0005,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0002,
+            "direcao": "não tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o10013",
+      "texto": "amanhã tem bavi carai",
+      "caso": "falso_negativo",
+      "rotulo_original": 1,
+      "previsao": "não tóxico",
+      "p_toxico": 0.3707,
+      "soft_label": {
+        "nao_toxico": 0.6222,
+        "toxico": 0.3778,
+        "T": 0.05,
+        "entropia_normalizada": 0.9565
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.1641,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": 0.002,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "número de palavras",
+            "contribuicao": 0.0014,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": -0.0005,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0005,
+            "direcao": "não tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o10139",
+      "texto": "ano que vem o pau quebra, meta ser o 01",
+      "caso": "falso_positivo",
+      "rotulo_original": 0,
+      "previsao": "tóxico",
+      "p_toxico": 0.5309,
+      "soft_label": {
+        "nao_toxico": 0.4807,
+        "toxico": 0.5193,
+        "T": 0.05,
+        "entropia_normalizada": 0.9989
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.0015,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": 0.0012,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": -0.0008,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0003,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "número de palavras",
+            "contribuicao": 0.0002,
+            "direcao": "tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o11138",
+      "texto": "um dia ainda vou entender porque um lado do disfarce do cabelo demora pra caralho o outro é rapidinho",
+      "caso": "incerto",
+      "rotulo_original": 1,
+      "previsao": "não tóxico",
+      "p_toxico": 0.4994,
+      "soft_label": {
+        "nao_toxico": 0.5127,
+        "toxico": 0.4873,
+        "T": 0.05,
+        "entropia_normalizada": 0.9995
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.0311,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": -0.0007,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": -0.0005,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0004,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "emojis",
+            "contribuicao": 0.0002,
+            "direcao": "tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o12196",
+      "texto": "rt @user //: rt no buck menino sentado, da block logo carai. https://t.co/dgwasfdq7i",
+      "caso": "falso_negativo",
+      "rotulo_original": 1,
+      "previsao": "não tóxico",
+      "p_toxico": 0.4869,
+      "soft_label": {
+        "nao_toxico": 0.5288,
+        "toxico": 0.4712,
+        "T": 0.05,
+        "entropia_normalizada": 0.9976
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.0444,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "links",
+            "contribuicao": -0.0014,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": 0.0006,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "é retuíte",
+            "contribuicao": 0.0004,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0004,
+            "direcao": "não tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o12421",
+      "texto": "@user pqp muito linda",
+      "caso": "falso_positivo",
+      "rotulo_original": 0,
+      "previsao": "tóxico",
+      "p_toxico": 0.6407,
+      "soft_label": {
+        "nao_toxico": 0.3749,
+        "toxico": 0.6251,
+        "T": 0.05,
+        "entropia_normalizada": 0.9544
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": 0.1061,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": 0.0021,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": 0.0006,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0002,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "número de palavras",
+            "contribuicao": 0.0002,
+            "direcao": "tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o12658",
+      "texto": "rt @user foda que ela é linda e eu apenas sulista dançando brega funk https://t.co/b0564oigfw",
+      "caso": "incerto",
+      "rotulo_original": 0,
+      "previsao": "não tóxico",
+      "p_toxico": 0.4958,
+      "soft_label": {
+        "nao_toxico": 0.5193,
+        "toxico": 0.4807,
+        "T": 0.05,
+        "entropia_normalizada": 0.9989
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.0354,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "links",
+            "contribuicao": -0.0013,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": 0.0006,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "é retuíte",
+            "contribuicao": 0.0004,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0004,
+            "direcao": "não tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o12921",
+      "texto": "@user seu canalha. daqui 3 anos ninguém mais lembrará de vc e da sua claque fascista. enquanto o nome de paulo freire é eterno",
+      "caso": "acerto_confiante",
+      "rotulo_original": 1,
+      "previsao": "tóxico",
+      "p_toxico": 0.862,
+      "soft_label": {
+        "nao_toxico": 0.1565,
+        "toxico": 0.8435,
+        "T": 0.05,
+        "entropia_normalizada": 0.6259
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": 0.3299,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": 0.0005,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": -0.0004,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "emojis",
+            "contribuicao": 0.0002,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "número de palavras",
+            "contribuicao": 0.0002,
+            "direcao": "tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o12926",
+      "texto": "que porra tlgd ,pensa tu ta super de boa fazendo uma comidinha e chega o maluco e faz isso, chegar ficar abraçadinho encher de beijinho q é bom nada né",
+      "caso": "falso_positivo",
+      "rotulo_original": 0,
+      "previsao": "tóxico",
+      "p_toxico": 0.5434,
+      "soft_label": {
+        "nao_toxico": 0.4769,
+        "toxico": 0.5231,
+        "T": 0.05,
+        "entropia_normalizada": 0.9985
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": 0.0136,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": -0.0011,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": -0.0007,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0003,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "número de palavras",
+            "contribuicao": -0.0002,
+            "direcao": "não tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o13576",
+      "texto": "puta merda! minha amiga está toda empolgada pra sair e tudo o que eu quero é passar a tarde deitada com o meu irmãozinho. a gente já desmarcou fim de semana passado e eu estou sem graça de dizer que não estou afim (?).",
+      "caso": "incerto",
+      "rotulo_original": 1,
+      "previsao": "tóxico",
+      "p_toxico": 0.501,
+      "soft_label": {
+        "nao_toxico": 0.5235,
+        "toxico": 0.4765,
+        "T": 0.05,
+        "entropia_normalizada": 0.9984
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.0272,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": -0.0017,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": -0.0008,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "número de palavras",
+            "contribuicao": -0.0007,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "interrogações",
+            "contribuicao": -0.0005,
+            "direcao": "não tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o13875",
+      "texto": "caralho to rachando do vídeo de ontem kkkkkkk",
+      "caso": "falso_negativo",
+      "rotulo_original": 1,
+      "previsao": "não tóxico",
+      "p_toxico": 0.4371,
+      "soft_label": {
+        "nao_toxico": 0.5632,
+        "toxico": 0.4368,
+        "T": 0.05,
+        "entropia_normalizada": 0.9884
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.0957,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": 0.0009,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "número de palavras",
+            "contribuicao": 0.0008,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": -0.0007,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0004,
+            "direcao": "não tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o15227",
+      "texto": "baiano é muito engraçado kkkkkkkkkkkkk vtnc",
+      "caso": "incerto",
+      "rotulo_original": 1,
+      "previsao": "tóxico",
+      "p_toxico": 0.5128,
+      "soft_label": {
+        "nao_toxico": 0.5144,
+        "toxico": 0.4856,
+        "T": 0.05,
+        "entropia_normalizada": 0.9994
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.02,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": 0.0011,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": -0.0008,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "número de palavras",
+            "contribuicao": 0.0006,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0003,
+            "direcao": "não tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o15281",
+      "texto": "sofia é vc",
+      "caso": "incerto",
+      "rotulo_original": 0,
+      "previsao": "não tóxico",
+      "p_toxico": 0.496,
+      "soft_label": {
+        "nao_toxico": 0.522,
+        "toxico": 0.478,
+        "T": 0.05,
+        "entropia_normalizada": 0.9986
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.0403,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": 0.004,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "número de palavras",
+            "contribuicao": 0.0012,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": -0.0007,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0004,
+            "direcao": "não tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o15642",
+      "texto": "o mundo é nojento dms pqp",
+      "caso": "falso_positivo",
+      "rotulo_original": 0,
+      "previsao": "tóxico",
+      "p_toxico": 0.6757,
+      "soft_label": {
+        "nao_toxico": 0.3419,
+        "toxico": 0.6581,
+        "T": 0.05,
+        "entropia_normalizada": 0.9267
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": 0.1429,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": 0.0017,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": -0.0007,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0002,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "emojis",
+            "contribuicao": 0.0002,
+            "direcao": "tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o15780",
+      "texto": "senti meu estômago gritar qnd passei pela foto da panqueca, caralho q fome",
+      "caso": "incerto",
+      "rotulo_original": 0,
+      "previsao": "não tóxico",
+      "p_toxico": 0.4979,
+      "soft_label": {
+        "nao_toxico": 0.5168,
+        "toxico": 0.4832,
+        "T": 0.05,
+        "entropia_normalizada": 0.9992
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.0334,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": -0.0007,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0004,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "emojis",
+            "contribuicao": 0.0002,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "número de palavras",
+            "contribuicao": 0.0002,
+            "direcao": "tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o16505",
+      "texto": "rt @user nunca sou suficiente para nada kkkkkkk porra cara, sirvo pra nadaaaaaaa",
+      "caso": "falso_positivo",
+      "rotulo_original": 0,
+      "previsao": "tóxico",
+      "p_toxico": 0.5963,
+      "soft_label": {
+        "nao_toxico": 0.4218,
+        "toxico": 0.5782,
+        "T": 0.05,
+        "entropia_normalizada": 0.9823
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": 0.0635,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": 0.0006,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "letras repetidas (ex.: muuuito)",
+            "contribuicao": 0.0003,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0003,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "é retuíte",
+            "contribuicao": 0.0003,
+            "direcao": "tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o16714",
+      "texto": "cara é só da um friozinho que a porra da gripe vem",
+      "caso": "falso_positivo",
+      "rotulo_original": 0,
+      "previsao": "tóxico",
+      "p_toxico": 0.5714,
+      "soft_label": {
+        "nao_toxico": 0.4481,
+        "toxico": 0.5519,
+        "T": 0.05,
+        "entropia_normalizada": 0.9922
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": 0.0395,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": 0.0007,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": -0.0007,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0003,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "emojis",
+            "contribuicao": 0.0002,
+            "direcao": "tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o16796",
+      "texto": "@user @user Jandira, quem já está na lata de lixo é o seu ídolo e presidário Lula, assim como a sua heroína Dilma Rousseff. Vocês não se olham no espelho quando acordam não?.",
+      "caso": "falso_negativo",
+      "rotulo_original": 1,
+      "previsao": "não tóxico",
+      "p_toxico": 0.4965,
+      "soft_label": {
+        "nao_toxico": 0.5171,
+        "toxico": 0.4829,
+        "T": 0.05,
+        "entropia_normalizada": 0.9992
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.0347,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": 0.0015,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": -0.0015,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "número de palavras",
+            "contribuicao": -0.0006,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "interrogações",
+            "contribuicao": -0.0005,
+            "direcao": "não tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o17869",
+      "texto": "Ficar em casa no sábado a noite e assistir friends pela quinta vez, ou ir no aniversário do heitor onde vai tá frio e eu corro o risco de tomar um porre? Claro que a segunda opção pq eu sou idiota",
+      "caso": "incerto",
+      "rotulo_original": 0,
+      "previsao": "não tóxico",
+      "p_toxico": 0.4956,
+      "soft_label": {
+        "nao_toxico": 0.5146,
+        "toxico": 0.4854,
+        "T": 0.05,
+        "entropia_normalizada": 0.9994
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.0327,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": -0.0016,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": -0.0008,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "número de palavras",
+            "contribuicao": -0.0007,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "interrogações",
+            "contribuicao": -0.0006,
+            "direcao": "não tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o18097",
+      "texto": "sempre essa palhaçada mano, nunca muda porra",
+      "caso": "falso_positivo",
+      "rotulo_original": 0,
+      "previsao": "tóxico",
+      "p_toxico": 0.5744,
+      "soft_label": {
+        "nao_toxico": 0.4448,
+        "toxico": 0.5552,
+        "T": 0.05,
+        "entropia_normalizada": 0.9912
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": 0.0422,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": 0.0009,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": -0.0007,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "número de palavras",
+            "contribuicao": 0.0003,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0003,
+            "direcao": "não tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o1859",
+      "texto": "@user @user @user os melhores animais do mundo (macaco e cachorro) juntos, não tinha como dar errado",
+      "caso": "acerto_confiante",
+      "rotulo_original": 0,
+      "previsao": "não tóxico",
+      "p_toxico": 0.1682,
+      "soft_label": {
+        "nao_toxico": 0.8124,
+        "toxico": 0.1876,
+        "T": 0.05,
+        "entropia_normalizada": 0.6964
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.3635,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0005,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": 0.0004,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": -0.0002,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "número de palavras",
+            "contribuicao": -0.0001,
+            "direcao": "não tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o19109",
+      "texto": "@user @user Define/pesquisa o termo, môkota.\nNão usa a tua Internet só para ficar nas redes sociais.\nInvestiga mesmo, o Wikipédia ainda é a maior biblioteca do mundo.",
+      "caso": "falso_positivo",
+      "rotulo_original": 0,
+      "previsao": "tóxico",
+      "p_toxico": 0.5138,
+      "soft_label": {
+        "nao_toxico": 0.5117,
+        "toxico": 0.4883,
+        "T": 0.05,
+        "entropia_normalizada": 0.9996
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.0182,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": 0.0015,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": -0.0012,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "número de palavras",
+            "contribuicao": -0.0003,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "emojis",
+            "contribuicao": 0.0002,
+            "direcao": "tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o20774",
+      "texto": "fica d4, fica d4 e tomaa",
+      "caso": "falso_negativo",
+      "rotulo_original": 1,
+      "previsao": "não tóxico",
+      "p_toxico": 0.2658,
+      "soft_label": {
+        "nao_toxico": 0.7308,
+        "toxico": 0.2692,
+        "T": 0.05,
+        "entropia_normalizada": 0.8403
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.2679,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": 0.0014,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "número de palavras",
+            "contribuicao": 0.0011,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0005,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": -0.0004,
+            "direcao": "não tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o20919",
+      "texto": "@user foda-se caralho tem que cortar mesmo!!!?",
+      "caso": "falso_positivo",
+      "rotulo_original": 0,
+      "previsao": "tóxico",
+      "p_toxico": 0.7018,
+      "soft_label": {
+        "nao_toxico": 0.312,
+        "toxico": 0.688,
+        "T": 0.05,
+        "entropia_normalizada": 0.8954
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": 0.1678,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "exclamações",
+            "contribuicao": 0.0009,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": 0.0008,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": 0.0006,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0002,
+            "direcao": "não tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o20982",
+      "texto": "podem curtir, fazer print, debochar, que hoje não quero guerra com ninguém, tô feliz pra caralho pq é uma princesinha",
+      "caso": "falso_positivo",
+      "rotulo_original": 0,
+      "previsao": "tóxico",
+      "p_toxico": 0.5591,
+      "soft_label": {
+        "nao_toxico": 0.4564,
+        "toxico": 0.5436,
+        "T": 0.05,
+        "entropia_normalizada": 0.9945
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": 0.0288,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": -0.0007,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": -0.0007,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0003,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "emojis",
+            "contribuicao": 0.0002,
+            "direcao": "tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o2960",
+      "texto": "rt @user pqp olha a língua eu to surtando purpili é real sim e nada mais importa se não for a minha opinião boa noite https://t.co…",
+      "caso": "incerto",
+      "rotulo_original": 1,
+      "previsao": "tóxico",
+      "p_toxico": 0.514,
+      "soft_label": {
+        "nao_toxico": 0.5041,
+        "toxico": 0.4959,
+        "T": 0.05,
+        "entropia_normalizada": 1.0
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.0167,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "links",
+            "contribuicao": -0.001,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": -0.0009,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": 0.0007,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "é retuíte",
+            "contribuicao": 0.0004,
+            "direcao": "tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o3041",
+      "texto": "@user nossa, se eu vejo um mano fazendo isso na minha frente eu mato",
+      "caso": "falso_negativo",
+      "rotulo_original": 1,
+      "previsao": "não tóxico",
+      "p_toxico": 0.3434,
+      "soft_label": {
+        "nao_toxico": 0.6514,
+        "toxico": 0.3486,
+        "T": 0.05,
+        "entropia_normalizada": 0.9328
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.1892,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0004,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": 0.0004,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "número de palavras",
+            "contribuicao": 0.0002,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "links",
+            "contribuicao": 0.0002,
+            "direcao": "tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o3183",
+      "texto": "rt @user olha como vc fala cmg heim te deixo careca garota😂😂 https://t.co/avivup20hi",
+      "caso": "incerto",
+      "rotulo_original": 1,
+      "previsao": "tóxico",
+      "p_toxico": 0.5083,
+      "soft_label": {
+        "nao_toxico": 0.5141,
+        "toxico": 0.4859,
+        "T": 0.05,
+        "entropia_normalizada": 0.9994
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.0228,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "links",
+            "contribuicao": -0.0011,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": 0.0006,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "emojis",
+            "contribuicao": -0.0004,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0003,
+            "direcao": "não tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o3441",
+      "texto": "eu tento fazer algo, e no final continua sendo minha culpa",
+      "caso": "acerto_confiante",
+      "rotulo_original": 0,
+      "previsao": "não tóxico",
+      "p_toxico": 0.16,
+      "soft_label": {
+        "nao_toxico": 0.8219,
+        "toxico": 0.1781,
+        "T": 0.05,
+        "entropia_normalizada": 0.676
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.3718,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0005,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "número de palavras",
+            "contribuicao": 0.0003,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": -0.0002,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": 0.0002,
+            "direcao": "tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o3515",
+      "texto": "rt @user @user esse nego ta numa balaca nunca antes vista 🤣🤣🤣",
+      "caso": "falso_negativo",
+      "rotulo_original": 1,
+      "previsao": "não tóxico",
+      "p_toxico": 0.4123,
+      "soft_label": {
+        "nao_toxico": 0.5815,
+        "toxico": 0.4185,
+        "T": 0.05,
+        "entropia_normalizada": 0.9807
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.1211,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": 0.0013,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "emojis",
+            "contribuicao": -0.0005,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0005,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": 0.0004,
+            "direcao": "tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o4235",
+      "texto": "são cinco quadras a mais do que a casa de antesssss",
+      "caso": "acerto_confiante",
+      "rotulo_original": 0,
+      "previsao": "não tóxico",
+      "p_toxico": 0.156,
+      "soft_label": {
+        "nao_toxico": 0.8232,
+        "toxico": 0.1768,
+        "T": 0.05,
+        "entropia_normalizada": 0.673
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.3756,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0004,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "letras repetidas (ex.: muuuito)",
+            "contribuicao": -0.0003,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": 0.0003,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "número de palavras",
+            "contribuicao": 0.0003,
+            "direcao": "tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o5085",
+      "texto": "rt @user eu antes do role sozinho na baia https://t.co/ifa2p9nrta",
+      "caso": "acerto_confiante",
+      "rotulo_original": 0,
+      "previsao": "não tóxico",
+      "p_toxico": 0.1699,
+      "soft_label": {
+        "nao_toxico": 0.8062,
+        "toxico": 0.1938,
+        "T": 0.05,
+        "entropia_normalizada": 0.7094
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.3609,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "links",
+            "contribuicao": -0.0011,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0005,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "número de palavras",
+            "contribuicao": 0.0004,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "é retuíte",
+            "contribuicao": -0.0003,
+            "direcao": "não tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o529",
+      "texto": "@user a ideia é boa afinal um grupo cheio de cristais lapidados é ótimo mas todos eles já são ocupados demais, não é possível que a sm queira mais um processo",
+      "caso": "acerto_confiante",
+      "rotulo_original": 0,
+      "previsao": "não tóxico",
+      "p_toxico": 0.1715,
+      "soft_label": {
+        "nao_toxico": 0.8095,
+        "toxico": 0.1905,
+        "T": 0.05,
+        "entropia_normalizada": 0.7026
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.359,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "número de palavras",
+            "contribuicao": -0.0006,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0005,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": -0.0005,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "letras repetidas (ex.: muuuito)",
+            "contribuicao": 0.0001,
+            "direcao": "tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o5667",
+      "texto": "rt @user socaria aki tbm?  mim fale. https://t.co/lc2l9em7j5",
+      "caso": "falso_negativo",
+      "rotulo_original": 1,
+      "previsao": "não tóxico",
+      "p_toxico": 0.1895,
+      "soft_label": {
+        "nao_toxico": 0.7883,
+        "toxico": 0.2117,
+        "T": 0.05,
+        "entropia_normalizada": 0.7448
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.3413,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "links",
+            "contribuicao": -0.0014,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "número de palavras",
+            "contribuicao": 0.0008,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0006,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "é retuíte",
+            "contribuicao": -0.0004,
+            "direcao": "não tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o5937",
+      "texto": "rt @user quantos votos essa princesa merece? #mpn #nowunited  #uniters #marinaruybarbosa https://t.co/hdekbolsdg",
+      "caso": "acerto_confiante",
+      "rotulo_original": 0,
+      "previsao": "não tóxico",
+      "p_toxico": 0.1782,
+      "soft_label": {
+        "nao_toxico": 0.7958,
+        "toxico": 0.2042,
+        "T": 0.05,
+        "entropia_normalizada": 0.7303
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.3526,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "links",
+            "contribuicao": -0.0013,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "hashtags",
+            "contribuicao": 0.0007,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0006,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "é retuíte",
+            "contribuicao": -0.0003,
+            "direcao": "não tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o7599",
+      "texto": "eu tô só eu mesma na minha ft de perfil",
+      "caso": "acerto_confiante",
+      "rotulo_original": 0,
+      "previsao": "não tóxico",
+      "p_toxico": 0.159,
+      "soft_label": {
+        "nao_toxico": 0.8248,
+        "toxico": 0.1752,
+        "T": 0.05,
+        "entropia_normalizada": 0.6695
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.3733,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": 0.0005,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0004,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "número de palavras",
+            "contribuicao": 0.0003,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": -0.0002,
+            "direcao": "não tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o792",
+      "texto": "@user fofoqueira",
+      "caso": "falso_negativo",
+      "rotulo_original": 1,
+      "previsao": "não tóxico",
+      "p_toxico": 0.4958,
+      "soft_label": {
+        "nao_toxico": 0.5183,
+        "toxico": 0.4817,
+        "T": 0.05,
+        "entropia_normalizada": 0.999
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.0411,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": 0.0031,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "número de palavras",
+            "contribuicao": 0.0014,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": 0.0006,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0004,
+            "direcao": "não tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o8000",
+      "texto": "rt @user pessoas que se afastam dos amigos quando começam a namorar shame on yoou depois não se queixem",
+      "caso": "acerto_confiante",
+      "rotulo_original": 0,
+      "previsao": "não tóxico",
+      "p_toxico": 0.1503,
+      "soft_label": {
+        "nao_toxico": 0.8324,
+        "toxico": 0.1676,
+        "T": 0.05,
+        "entropia_normalizada": 0.6521
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.381,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0004,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": -0.0002,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "número de palavras",
+            "contribuicao": -0.0001,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": 0.0001,
+            "direcao": "tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o9019",
+      "texto": "kkkk ja meteram os efeitos na foto vao se fuder ela ta perfeita sem white wash",
+      "caso": "acerto_confiante",
+      "rotulo_original": 1,
+      "previsao": "tóxico",
+      "p_toxico": 0.8473,
+      "soft_label": {
+        "nao_toxico": 0.1757,
+        "toxico": 0.8243,
+        "T": 0.05,
+        "entropia_normalizada": 0.6705
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": 0.3162,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": -0.0006,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "emojis",
+            "contribuicao": 0.0002,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "letras repetidas (ex.: muuuito)",
+            "contribuicao": -0.0002,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0001,
+            "direcao": "não tóxico"
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "o9920",
+      "texto": "só presta a carioca",
+      "caso": "incerto",
+      "rotulo_original": 0,
+      "previsao": "não tóxico",
+      "p_toxico": 0.494,
+      "soft_label": {
+        "nao_toxico": 0.5222,
+        "toxico": 0.4778,
+        "T": 0.05,
+        "entropia_normalizada": 0.9986
+      },
+      "shap": {
+        "valor_base": 0.532,
+        "principais": [
+          {
+            "feature": "texto (embedding)",
+            "contribuicao": -0.041,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "comprimento (caracteres)",
+            "contribuicao": 0.0028,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "número de palavras",
+            "contribuicao": 0.0011,
+            "direcao": "tóxico"
+          },
+          {
+            "feature": "menções (@)",
+            "contribuicao": -0.0008,
+            "direcao": "não tóxico"
+          },
+          {
+            "feature": "% de maiúsculas",
+            "contribuicao": -0.0004,
+            "direcao": "não tóxico"
+          }
+        ]
+      }
+    }
+  ]
+}

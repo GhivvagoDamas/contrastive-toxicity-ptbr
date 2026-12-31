@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Training targets, averaged over scenarios: difference on the clean test set, 95\% paired-bootstrap CI; * p$<$0.05 after Holm.}
+\label{tab:p3-alvos-media}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Comparison (A $-$ B) & Same direction & $\Delta$Macro-F1 & $\Delta$Brier & $\Delta$ECE\_ts & Verdict (F1) \\
+\midrule
+soft $-$ hard & 11/24 & $-$0.005 [$-$0.007; $-$0.002]* & +0.004 [+0.003; +0.005]* & +0.003 [$-$0.002; +0.007] & inferior, within margin \\
+soft $-$ label smoothing & 13/24 & $-$0.004 [$-$0.007; $-$0.002]* & +0.005 [+0.004; +0.006]* & +0.002 [$-$0.002; +0.006] & inferior, within margin \\
+soft $-$ centroid & 6/24 & $-$0.000 [$-$0.002; +0.001] & $-$0.000 [$-$0.000; +0.000] & +0.000 [$-$0.002; +0.002] & equivalent \\
+mixed $-$ hard & 11/24 & $-$0.001 [$-$0.003; +0.000] & $-$0.001 [$-$0.001; +0.000] & +0.001 [$-$0.002; +0.003] & equivalent \\
+mixed $-$ label smoothing & 10/24 & $-$0.001 [$-$0.002; +0.001] & +0.001 [+0.000; +0.001]* & +0.000 [$-$0.002; +0.002] & equivalent \\
+label smoothing $-$ hard & 12/24 & $-$0.000 [$-$0.001; +0.001] & $-$0.001 [$-$0.002; $-$0.001]* & +0.001 [$-$0.001; +0.003] & equivalent \\
+\bottomrule
+\end{tabular}}
+\end{table}

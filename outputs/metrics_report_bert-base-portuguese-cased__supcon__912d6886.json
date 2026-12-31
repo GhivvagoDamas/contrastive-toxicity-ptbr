@@ -1,0 +1,91 @@
+{
+  "run_id": "bert-base-portuguese-cased__supcon__912d6886",
+  "model": "neuralmind/bert-base-portuguese-cased",
+  "micro_batch": 32,
+  "loss": "supcon",
+  "pair_scheme": "intent",
+  "created": "2026-12-27T18:21:27",
+  "best_checkpoint": "/content/stage2/bert-base-portuguese-cased__supcon__912d6886/checkpoint-399",
+  "splits": {
+    "dev": {
+      "class": {
+        "n_queries": 2099,
+        "Accuracy@1": {
+          "baseline": 0.598856598380181,
+          "finetuned": 0.7408289661743688
+        },
+        "Accuracy@5": {
+          "baseline": 0.9609337779895188,
+          "finetuned": 0.9642686993806574
+        },
+        "Accuracy@10": {
+          "baseline": 0.9971414959504526,
+          "finetuned": 0.9818961410195332
+        },
+        "MAP": {
+          "baseline": 0.5282632801406664,
+          "finetuned": 0.6910243132047394
+        }
+      },
+      "intent": {
+        "n_queries": 32,
+        "Accuracy@1": {
+          "baseline": 0.34375,
+          "finetuned": 0.0
+        },
+        "Accuracy@5": {
+          "baseline": 0.4375,
+          "finetuned": 0.125
+        },
+        "Accuracy@10": {
+          "baseline": 0.5,
+          "finetuned": 0.125
+        },
+        "MAP": {
+          "baseline": 0.3452524653839646,
+          "finetuned": 0.028813231361709768
+        }
+      }
+    },
+    "test": {
+      "class": {
+        "n_queries": 2095,
+        "Accuracy@1": {
+          "baseline": 0.6248210023866348,
+          "finetuned": 0.6897374701670644
+        },
+        "Accuracy@5": {
+          "baseline": 0.9670644391408114,
+          "finetuned": 0.9613365155131265
+        },
+        "Accuracy@10": {
+          "baseline": 0.9971360381861575,
+          "finetuned": 0.9832935560859188
+        },
+        "MAP": {
+          "baseline": 0.5303796772740621,
+          "finetuned": 0.6792383016436083
+        }
+      },
+      "intent": {
+        "n_queries": 28,
+        "Accuracy@1": {
+          "baseline": 0.10714285714285714,
+          "finetuned": 0.0
+        },
+        "Accuracy@5": {
+          "baseline": 0.14285714285714285,
+          "finetuned": 0.0
+        },
+        "Accuracy@10": {
+          "baseline": 0.17857142857142858,
+          "finetuned": 0.0
+        },
+        "MAP": {
+          "baseline": 0.1260167880931736,
+          "finetuned": 0.00511007041911528
+        }
+      }
+    }
+  }
+}

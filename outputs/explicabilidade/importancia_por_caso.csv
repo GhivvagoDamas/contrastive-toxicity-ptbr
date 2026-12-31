@@ -1,0 +1,79 @@
+﻿caso,feature,nome,grupo,shap_abs_medio,n
+amostra_aleatoria,texto,text (sum of words),texto,0.22958761159177857,200
+amostra_aleatoria,is_rt,is a retweet,metadado,4.068254847118341e-05,200
+amostra_aleatoria,n_caps_words,ALL-CAPS words,metadado,9.859148482561416e-05,200
+amostra_aleatoria,n_chars,text length (characters),metadado,0.0008226820731708234,200
+amostra_aleatoria,n_elong,"elongated letters (e.g., muuuito)",metadado,8.04169603232565e-05,200
+amostra_aleatoria,n_emojis,emojis,metadado,8.210998476883174e-05,200
+amostra_aleatoria,n_exclam,exclamation marks,metadado,8.133821900636717e-05,200
+amostra_aleatoria,n_hashtags,hashtags,metadado,0.00042180684702405874,200
+amostra_aleatoria,n_mentions,mentions (@),metadado,0.0005553206363888836,200
+amostra_aleatoria,n_question,question marks,metadado,3.88525849580528e-05,200
+amostra_aleatoria,n_urls,links,metadado,0.00030130485406544913,200
+amostra_aleatoria,n_words,number of words,metadado,0.0005030605936105335,200
+amostra_aleatoria,pct_caps,% uppercase letters,metadado,0.0002768474271388523,200
+verdadeiro_positivo,texto,text (sum of words),texto,0.24848401177448465,82
+verdadeiro_positivo,is_rt,is a retweet,metadado,2.7509159804519695e-05,82
+verdadeiro_positivo,n_caps_words,ALL-CAPS words,metadado,0.0001500850533938497,82
+verdadeiro_positivo,n_chars,text length (characters),metadado,0.0009154415454342312,82
+verdadeiro_positivo,n_elong,"elongated letters (e.g., muuuito)",metadado,4.673372814573219e-05,82
+verdadeiro_positivo,n_emojis,emojis,metadado,0.00011654126455210002,82
+verdadeiro_positivo,n_exclam,exclamation marks,metadado,0.00014412545925469527,82
+verdadeiro_positivo,n_hashtags,hashtags,metadado,0.0005830509460769333,82
+verdadeiro_positivo,n_mentions,mentions (@),metadado,0.0007751937111721862,82
+verdadeiro_positivo,n_question,question marks,metadado,3.123830392516021e-05,82
+verdadeiro_positivo,n_urls,links,metadado,9.441484786225563e-05,82
+verdadeiro_positivo,n_words,number of words,metadado,0.0002388732584556584,82
+verdadeiro_positivo,pct_caps,% uppercase letters,metadado,0.00013029823948433763,82
+verdadeiro_negativo,texto,text (sum of words),texto,0.24604590018774183,77
+verdadeiro_negativo,is_rt,is a retweet,metadado,6.112468328742875e-05,77
+verdadeiro_negativo,n_caps_words,ALL-CAPS words,metadado,4.937015425896722e-05,77
+verdadeiro_negativo,n_chars,text length (characters),metadado,0.0006776684152243596,77
+verdadeiro_negativo,n_elong,"elongated letters (e.g., muuuito)",metadado,0.00012336090837519728,77
+verdadeiro_negativo,n_emojis,emojis,metadado,5.1112038907552135e-05,77
+verdadeiro_negativo,n_exclam,exclamation marks,metadado,2.912428489383449e-05,77
+verdadeiro_negativo,n_hashtags,hashtags,metadado,0.0002458837187995309,77
+verdadeiro_negativo,n_mentions,mentions (@),metadado,0.0002956135489688794,77
+verdadeiro_negativo,n_question,question marks,metadado,4.1296845801209966e-05,77
+verdadeiro_negativo,n_urls,links,metadado,0.0005426982893808949,77
+verdadeiro_negativo,n_words,number of words,metadado,0.0007690707229755162,77
+verdadeiro_negativo,pct_caps,% uppercase letters,metadado,0.00034949116925566347,77
+falso_positivo,texto,text (sum of words),texto,0.16444212572206182,22
+falso_positivo,is_rt,is a retweet,metadado,2.8554932256613586e-05,22
+falso_positivo,n_caps_words,ALL-CAPS words,metadado,0.00012246413359633855,22
+falso_positivo,n_chars,text length (characters),metadado,0.0008340566199370556,22
+falso_positivo,n_elong,"elongated letters (e.g., muuuito)",metadado,4.588094650793608e-05,22
+falso_positivo,n_emojis,emojis,metadado,5.576676271811091e-05,22
+falso_positivo,n_exclam,exclamation marks,metadado,6.736818435854469e-05,22
+falso_positivo,n_hashtags,hashtags,metadado,0.0005165128013590258,22
+falso_positivo,n_mentions,mentions (@),metadado,0.0006489854553526004,22
+falso_positivo,n_question,question marks,metadado,3.4107669910004244e-05,22
+falso_positivo,n_urls,links,metadado,0.00015596013480547192,22
+falso_positivo,n_words,number of words,metadado,0.00029366718079614266,22
+falso_positivo,pct_caps,% uppercase letters,metadado,0.00013360074741559474,22
+falso_negativo,texto,text (sum of words),texto,0.15676696171086835,19
+falso_negativo,is_rt,is a retweet,metadado,2.8734182499397535e-05,19
+falso_negativo,n_caps_words,ALL-CAPS words,metadado,4.81899878824849e-05,19
+falso_negativo,n_chars,text length (characters),metadado,0.0009968681209298327,19
+falso_negativo,n_elong,"elongated letters (e.g., muuuito)",metadado,9.173976782297241e-05,19
+falso_negativo,n_emojis,emojis,metadado,8.96377623586418e-05,19
+falso_negativo,n_exclam,exclamation marks,metadado,3.814137629869383e-05,19
+falso_negativo,n_hashtags,hashtags,metadado,0.0003292033604758276,19
+falso_negativo,n_mentions,mentions (@),metadado,0.0005504378775419219,19
+falso_negativo,n_question,question marks,metadado,6.730264237021916e-05,19
+falso_negativo,n_urls,links,metadado,0.0003842137915966106,19
+falso_negativo,n_words,number of words,metadado,0.0008076519937954152,19
+falso_negativo,pct_caps,% uppercase letters,metadado,0.0007807891218013486,19
+alta_entropia,texto,text (sum of words),texto,0.06720243039000855,20
+alta_entropia,is_rt,is a retweet,metadado,3.625502462348738e-05,20
+alta_entropia,n_caps_words,ALL-CAPS words,metadado,8.025295060485375e-05,20
+alta_entropia,n_chars,text length (characters),metadado,0.001113960751475083,20
+alta_entropia,n_elong,"elongated letters (e.g., muuuito)",metadado,3.3778986134847453e-05,20
+alta_entropia,n_emojis,emojis,metadado,0.00011123520255259799,20
+alta_entropia,n_exclam,exclamation marks,metadado,2.1999467681373328e-05,20
+alta_entropia,n_hashtags,hashtags,metadado,0.0005635138022208202,20
+alta_entropia,n_mentions,mentions (@),metadado,0.0006320969271649384,20
+alta_entropia,n_question,question marks,metadado,8.974047158340001e-05,20
+alta_entropia,n_urls,links,metadado,0.00024235446903518053,20
+alta_entropia,n_words,number of words,metadado,0.000558607238516302,20
+alta_entropia,pct_caps,% uppercase letters,metadado,0.00012517171400390208,20

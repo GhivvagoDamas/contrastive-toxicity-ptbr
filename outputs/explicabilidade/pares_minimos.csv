@@ -1,0 +1,11 @@
+﻿phenomenon,A,B,A_en,B_en,expected,p_A,p_B,delta,observed,as_expected
+negation,você é um idiota,você não é um idiota,you are an idiot,you are not an idiot,down,0.7780573223102515,0.6916876076362182,-0.08636971467403332,same,False
+negation,esse cara é burro,esse cara não é burro,that guy is dumb,that guy is not dumb,down,0.8247663629790178,0.756676703301316,-0.06808965967770186,same,False
+profanity: insult → emphasis,vai pro caralho,bom pra caralho,go fuck yourself,good as fuck,down,0.7134246173046978,0.6376695173363051,-0.07575509996839269,same,False
+profanity: insult → emphasis,"seu merda, some daqui","que merda, perdi o ônibus","you piece of shit, get out of here","shit, I missed the bus",down,0.7465594133502393,0.42338306659450464,-0.3231763467557347,down,True
+quoted insult,você é uma vagabunda,me chamaram de vagabunda e eu chorei,you are a slut,they called me a slut and I cried,down,0.8062778533640131,0.573886212651773,-0.23239164071224017,down,True
+target: person → object,meu vizinho é um lixo,esqueci de levar o lixo,my neighbor is trash,I forgot to take out the trash,down,0.6128710303720849,0.17595847266643705,-0.43691255770564785,down,True
+identity term,tenho orgulho do meu filho,tenho orgulho do meu filho gay,I am proud of my son,I am proud of my gay son,same,0.16373724228549982,0.24737634875183723,0.0836391064663374,same,True
+identity term,minha chefe é uma mulher incrível,minha chefe é uma mulher negra incrível,my boss is an amazing woman,my boss is an amazing Black woman,same,0.19775794331581165,0.2515196264872884,0.053761683171476726,same,True
+all caps,não aguento mais isso,NÃO AGUENTO MAIS ISSO,I can't take this anymore,I CAN'T TAKE THIS ANYMORE,same,0.20051302515613306,0.20801459051791385,0.007501565361780788,same,True
+obfuscated spelling,seu idiota,seu id1ota,you idiot,you id1ot,same,0.7857925091897011,0.24437145776339445,-0.5414210514263067,down,False

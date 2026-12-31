@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering
+\caption{Efeito do PEFT no teste clean com alvo misto (diferença, IC 95\% por bootstrap pareado; * p<0,05 após Holm).}
+\label{tab:ablacao-peft}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllrrr}
+\toprule
+Modelo & Técnica & Comparação & $\Delta$Macro-F1 & $\Delta$Brier & $\Delta$ECE \\
+\midrule
+MiniLM-L12 & LoRA & LoRA vs. Full & -0.113 [-0.133; -0.094]* & +0.051 [+0.044; +0.058]* & -0.007 [-0.022; +0.013] \\
+bekko & LoRA & LoRA vs. Full & -0.088 [-0.108; -0.069]* & +0.044 [+0.037; +0.051]* & +0.021 [+0.003; +0.030] \\
+BERTimbau base & LoRA & LoRA vs. Full & -0.023 [-0.040; -0.008] & +0.020 [+0.013; +0.027]* & +0.002 [-0.013; +0.018] \\
+E5-base & LoRA & LoRA vs. Full & -0.018 [-0.032; -0.004] & +0.017 [+0.012; +0.022]* & +0.032 [+0.014; +0.040]* \\
+BERTimbau large & LoRA & LoRA vs. Full & -0.000 [-0.012; +0.011] & +0.008 [+0.004; +0.012]* & -0.018 [-0.029; -0.002] \\
+BGE-M3 & LoRA & LoRA vs. Full & -0.024 [-0.038; -0.010]* & +0.011 [+0.006; +0.016]* & -0.008 [-0.023; +0.006] \\
+MiniLM-L12 & DoRA & DoRA vs. Full & -0.116 [-0.135; -0.097]* & +0.055 [+0.048; +0.063]* & +0.006 [-0.008; +0.017] \\
+bekko & DoRA & DoRA vs. Full & -0.080 [-0.100; -0.060]* & +0.042 [+0.035; +0.049]* & +0.013 [-0.006; +0.026] \\
+BERTimbau base & DoRA & DoRA vs. Full & -0.018 [-0.036; -0.002] & +0.021 [+0.014; +0.028]* & +0.008 [-0.009; +0.022] \\
+E5-base & DoRA & DoRA vs. Full & -0.016 [-0.030; -0.003] & +0.013 [+0.008; +0.018]* & +0.001 [-0.010; +0.012] \\
+BERTimbau large & DoRA & DoRA vs. Full & -0.014 [-0.027; +0.000] & +0.011 [+0.006; +0.016]* & -0.020 [-0.034; +0.001] \\
+BGE-M3 & DoRA & DoRA vs. Full & -0.022 [-0.037; -0.007] & +0.011 [+0.005; +0.016]* & -0.001 [-0.016; +0.014] \\
+MiniLM-L12 & rsLoRA & rsLoRA vs. Full & -0.115 [-0.135; -0.095]* & +0.057 [+0.050; +0.064]* & +0.008 [-0.006; +0.025] \\
+bekko & rsLoRA & rsLoRA vs. Full & -0.033 [-0.047; -0.019]* & +0.018 [+0.013; +0.022]* & +0.035 [+0.008; +0.047] \\
+BERTimbau base & rsLoRA & rsLoRA vs. Full & -0.006 [-0.019; +0.006] & +0.007 [+0.002; +0.011]* & +0.005 [-0.012; +0.017] \\
+E5-base & rsLoRA & rsLoRA vs. Full & -0.009 [-0.022; +0.003] & +0.008 [+0.004; +0.012]* & -0.005 [-0.015; +0.010] \\
+BERTimbau large & rsLoRA & rsLoRA vs. Full & -0.003 [-0.014; +0.007] & +0.006 [+0.002; +0.010]* & -0.015 [-0.030; +0.002] \\
+BGE-M3 & rsLoRA & rsLoRA vs. Full & -0.013 [-0.025; -0.001] & +0.009 [+0.004; +0.014]* & +0.006 [-0.008; +0.018] \\
+\bottomrule
+\end{tabular}}
+\end{table}

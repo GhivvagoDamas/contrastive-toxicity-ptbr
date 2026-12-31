@@ -1,0 +1,36 @@
+\begin{table}[t]
+\centering
+\caption{Custo do ajuste no estágio 2 e desempenho do FT-Transformer com alvo misto (teste clean).}
+\label{tab:eficiencia-peft}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Modelo & Técnica & Treináveis (M) & \% treinável & LR estágio 2 & Minutos & Macro-F1 & Brier & ECE & ECE\_ts \\
+\midrule
+MiniLM-L12 & Full & 117.65 & 100.00 & 2e-05 & 3.9 & 0.763 & 0.162 & 0.042 & 0.042 \\
+bekko & Full & 123.23 & 100.00 & 2e-05 & 4.0 & 0.757 & 0.163 & 0.019 & 0.020 \\
+BERTimbau base & Full & 108.92 & 100.00 & 2e-05 & 3.9 & 0.768 & 0.152 & 0.046 & 0.044 \\
+E5-base & Full & 278.04 & 100.00 & 2e-05 & 6.3 & 0.766 & 0.153 & 0.041 & 0.045 \\
+BERTimbau large & Full & 334.40 & 100.00 & 2e-05 & 14.5 & 0.769 & 0.148 & 0.054 & 0.047 \\
+BGE-M3 & Full & 567.75 & 100.00 & 2e-05 & 19.6 & 0.774 & 0.151 & 0.041 & 0.047 \\
+MiniLM-L12 & LoRA & 0.29 & 0.25 & 0.0001 & 0.7 & 0.650 & 0.213 & 0.035 & 0.033 \\
+bekko & LoRA & 0.32 & 0.26 & 0.0001 & 0.9 & 0.669 & 0.207 & 0.040 & 0.037 \\
+BERTimbau base & LoRA & 0.59 & 0.54 & 0.0001 & 1.4 & 0.745 & 0.172 & 0.048 & 0.049 \\
+E5-base & LoRA & 0.59 & 0.21 & 0.0001 & 1.3 & 0.748 & 0.170 & 0.073 & 0.072 \\
+BERTimbau large & LoRA & 1.57 & 0.47 & 0.0001 & 3.8 & 0.769 & 0.156 & 0.035 & 0.035 \\
+BGE-M3 & LoRA & 1.57 & 0.28 & 0.0001 & 3.4 & 0.750 & 0.162 & 0.032 & 0.032 \\
+MiniLM-L12 & DoRA & 0.30 & 0.26 & 0.0001 & 1.0 & 0.647 & 0.217 & 0.048 & 0.041 \\
+bekko & DoRA & 0.33 & 0.27 & 0.0001 & 1.2 & 0.677 & 0.205 & 0.032 & 0.028 \\
+BERTimbau base & DoRA & 0.61 & 0.56 & 0.0001 & 1.9 & 0.750 & 0.173 & 0.054 & 0.051 \\
+E5-base & DoRA & 0.61 & 0.22 & 0.0001 & 1.8 & 0.750 & 0.166 & 0.041 & 0.038 \\
+BERTimbau large & DoRA & 1.62 & 0.49 & 0.0001 & 5.0 & 0.756 & 0.159 & 0.033 & 0.032 \\
+BGE-M3 & DoRA & 1.62 & 0.29 & 0.0001 & 4.5 & 0.752 & 0.162 & 0.040 & 0.038 \\
+MiniLM-L12 & rsLoRA & 0.29 & 0.25 & 0.0001 & 0.8 & 0.648 & 0.219 & 0.050 & 0.036 \\
+bekko & rsLoRA & 0.32 & 0.26 & 0.0001 & 0.9 & 0.724 & 0.181 & 0.055 & 0.055 \\
+BERTimbau base & rsLoRA & 0.59 & 0.54 & 0.0001 & 1.4 & 0.762 & 0.159 & 0.051 & 0.046 \\
+E5-base & rsLoRA & 0.59 & 0.21 & 0.0001 & 1.3 & 0.757 & 0.161 & 0.035 & 0.035 \\
+BERTimbau large & rsLoRA & 1.57 & 0.47 & 0.0001 & 3.7 & 0.766 & 0.154 & 0.039 & 0.031 \\
+BGE-M3 & rsLoRA & 1.57 & 0.28 & 0.0001 & 3.4 & 0.760 & 0.160 & 0.047 & 0.041 \\
+\bottomrule
+\end{tabular}}
+\end{table}

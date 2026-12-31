@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Tuning techniques, averaged over models: difference on the clean test set, 95\% paired-bootstrap CI; * p$<$0.05 after Holm. Negative $\Delta$Brier and $\Delta$ECE\_ts are improvements.}
+\label{tab:p2-peft-media}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Comparison (A $-$ B) & Same direction & $\Delta$Macro-F1 & $\Delta$Brier & $\Delta$ECE\_ts & Verdict (F1) \\
+\midrule
+LoRA $-$ Full & 6/6 & $-$0.044 [$-$0.053; $-$0.035]* & +0.025 [+0.021; +0.029]* & +0.002 [$-$0.005; +0.008] & inferior \\
+DoRA $-$ Full & 6/6 & $-$0.044 [$-$0.053; $-$0.035]* & +0.025 [+0.021; +0.029]* & $-$0.003 [$-$0.009; +0.004] & inferior \\
+rsLoRA $-$ Full & 6/6 & $-$0.030 [$-$0.037; $-$0.023]* & +0.017 [+0.015; +0.020]* & $-$0.000 [$-$0.006; +0.006] & inferior \\
+DoRA $-$ LoRA & 4/6 & +0.000 [$-$0.003; +0.003] & +0.000 [$-$0.000; +0.001] & $-$0.005 [$-$0.008; $-$0.001] & equivalent \\
+rsLoRA $-$ LoRA & 4/6 & +0.014 [+0.009; +0.021]* & $-$0.008 [$-$0.010; $-$0.006]* & $-$0.002 [$-$0.007; +0.003] & superior \\
+rsLoRA $-$ DoRA & 6/6 & +0.014 [+0.008; +0.021]* & $-$0.008 [$-$0.010; $-$0.006]* & +0.002 [$-$0.003; +0.008] & superior \\
+\bottomrule
+\end{tabular}}
+\end{table}
